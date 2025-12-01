@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me "Shahd Fathy"</title>
+  
+  <!--online-->
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;600&display=swap"/>
+
+  <!-- for icons (Bonus) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ==============================
+       Reset & Universal Selector
+       ============================== */
+    * , *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ==============================
+       Root Variables (easy color management)
+       ============================== */
+    :root {
+      --primary: #6366f1;      /* Indigo */
+      --primary-dark: #4f46e5;
+      --bg-main: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==============================
+       Header & Navigation (Bonus)
+       ============================== */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 1.5rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav__links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .nav__links a:hover {
+      opacity: 0.8;
+    }
+
+    /* ==============================
+       Main Layout
+       ============================== */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+    }
+
+    /* Profile Section (Left Column) */
+    .profile {
+      text-align: center;
+    }
+
+    .profile__img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 50%;
+      border: 8px solid white;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .profile__name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile__title {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* Content Section (Right Column) */
+    .content {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-dark);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Skills & Hobbies Lists */
+    ul.skills, ul.hobbies {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    ul.skills li, ul.hobbies li {
+      background: rgba(99, 102, 241, 0.1);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    ul.skills li:hover, ul.hobbies li:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-4px);
+    }
+
+    /* Goals */
+    .goals p {
+      margin-bottom: 1rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .goals p::before {
+      content: '\f058'; /* check-circle icon */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: var(--primary);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Background Image Example (subtle) */
+    .hero-bg {
+      background: url('https://images.unsplash.com/photo-1519389951298-2b1c0d74e9be?q=80&w=2070&auto=format&fit=crop') 
+                  center/cover no-repeat fixed;
+      height: 40vh;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: -6rem;
+      position: relative;
+      z-index: -1;
+    }
+
+    /* Footer (Bonus) */
+    footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-bg { height: 30vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle background image behind header -->
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <!-- Header with Navigation -->
+  <header>
+    <nav>
+      <div class="logo">Shahd Fathy</div>
+      <div class="nav__links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Profile Section -->
+    <section class="profile">
+      <img src="d:\new_project\my logo\my-logo-EDDDDIT.jpg" alt="Shahd Fathy" class="profile__img"/>
+      <h1 class="profile__name">Shahd Fathy</h1>
+      <p class="profile__title">Full-Stack Web Developer </p>
+      <p>Turning ideas into beautiful, functional digital experiences.</p>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+      <h2 class="section-title">About Me</h2>
+      <p>
+        Hello I'm a passionate developer based in Egypt. I love creating web applications that are not only visually appealing but also highly functional and user-friendly.
+      </p>
+
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript </li>
+        <li>React.js</li>
+        <li>Node.js</li>
+        <li>Git & GitHub</li>
+        <li>Photoshop</li>
+        <li>c++</li>
+      </ul>
+
+      <h2 class="section-title">Hobbies & Interests</h2>
+      <ul class="hobbies">
+        <li><i class="fas fa-camera"></i> Photography</li>
+        <li><i class="fas fa-hiking"></i> Hiking</li>
+        <li><i class="fas fa-gamepad"></i> Gaming</li>
+        <li><i class="fas fa-book"></i> Reading Sci-Fi</li>
+      </ul>
+
+      <h2 class="section-title">Goals for 2026</h2>
+      <div class="goals">
+        <p>Master TypeScript and Next.js</p>
+        <p>Contribute to 3 open-source projects</p>
+        <p>Launch my own SaaS product</p>
+        <p>Speak at a local tech conference</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Made with love.</p>
+    <p>
+      <a href="https://github.com/shahdfathy079-byte" target="_blank"><i class="fab fa-github"></i> GitHub</a> • 
+      <a href="https://www.linkedin.com/in/shahd-fathy-777541361?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>
